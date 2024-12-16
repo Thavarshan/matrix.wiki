@@ -1,28 +1,30 @@
-Matrix aims to be an innovative PHP library designed to bring JavaScript-style asynchronous task management to the PHP ecosystem. Leveraging the power of PHP Fibers (introduced in PHP 8.1+), Matrix offers true non-blocking concurrency, allowing developers to write elegant and efficient asynchronous code in a simple and familiar way. Whether you are building high-performance web applications or managing complex workflows, Matrix provides you with the tools to execute tasks asynchronously, manage errors gracefully, and handle task lifecycles—all with minimal effort.
+Matrix is an innovative PHP library that brings JavaScript-style asynchronous task management to the PHP ecosystem. Unlike traditional synchronous PHP code, Matrix leverages `pcntl_fork()` for true parallel execution across multiple processes, combined with ReactPHP’s event loop to achieve non-blocking, asynchronous behavior. Inspired by the simplicity of JavaScript’s `async`/`await` pattern, Matrix allows developers to write elegant, efficient, and concurrently running PHP code while focusing on application logic rather than low-level process management.
 
 **Why choose Matrix?**
 
-Matrix stands out because it introduces an easy-to-use API inspired by JavaScript’s `async`/`await` paradigm, making asynchronous programming in PHP not only possible but enjoyable. By abstracting away the complexity of managing Fibers directly, Matrix lets developers focus on the logic of their applications, not the underlying mechanics of asynchronous execution.
+Matrix stands out by making asynchronous programming in PHP both accessible and enjoyable. Instead of dealing with manual process handling, buffering, or scheduling complexities, you can rely on Matrix’s familiar `.then()` and `.catch()` promise-like API. This means you get to write async tasks in a style that feels natural if you’ve worked with JavaScript promises—without sacrificing PHP’s raw power and ecosystem.
 
-- **JavaScript-Like API**: Matrix offers a JavaScript-style `async`/`await` syntax, providing developers with a familiar interface for defining asynchronous tasks.
-- **Powered by PHP Fibers**: Matrix harnesses PHP’s native Fibers to deliver true non-blocking concurrency, making it a powerful tool for modern PHP development.
-- **Customizable Error Handling**: With an extensible `ErrorHandler`, you can define robust error recovery strategies and handle failures in a streamlined manner.
-- **Task Lifecycle Management**: Manage tasks with fine-grained control—pause, resume, cancel, or retry tasks with ease.
-  
-Matrix not only simplifies the process of writing asynchronous PHP code but also enhances it with advanced task management features such as status tracking, retry logic, and robust error handling. These capabilities make Matrix ideal for applications where performance and reliability are key.
+- **JavaScript-Like API**: Matrix mimics the convenience of JavaScript’s promises, giving you `then()` and `catch()` methods on returned promises to handle results and errors.
+- **True Parallelism with `pcntl_fork()`**: Run tasks in separate child processes, achieving parallel execution and improved performance for CPU-bound or blocking tasks.
+- **Non-Blocking Event Loop**: Integration with ReactPHP’s event loop ensures that your main script never stalls waiting for tasks to complete, enabling high-throughput and responsive systems.
+- **Robust Error Handling**: Exceptions thrown in child processes are serialized and rethrown in the parent, allowing seamless error propagation and simplified debugging.
+- **Seamless Integration**: A global `async()` helper simplifies starting tasks, so you can focus on what your code needs to accomplish rather than how it runs.
 
 ### Key Features:
-- **Seamless Async Execution**: Easily run and manage asynchronous tasks with a JavaScript-like API.
-- **Non-blocking Concurrency**: Built on PHP 8.1+ Fibers, Matrix delivers true asynchronous execution without blocking.
-- **Task Control**: Take complete control over task lifecycles, with the ability to start, pause, resume, cancel, or retry tasks.
-- **Custom Error Management**: Implement tailored error-handling strategies through the customizable `ErrorHandler` class.
 
-Matrix goes beyond just task execution—it enables developers to manage tasks' entire lifecycle, offering intuitive methods for pausing, resuming, and handling errors, all while maintaining a high level of control. This makes Matrix a game-changing library for PHP developers who want to unlock the full potential of PHP’s asynchronous capabilities.
+- **Promise-Based API**: Use `.then()` for results and `.catch()` for errors, mirroring JavaScript’s promise handling.
+- **Parallel Execution**: Offload long-running or CPU-intensive operations to multiple child processes, ensuring the main thread remains free.
+- **Easy Error Propagation**: Child process exceptions automatically re-emerge in the parent process, where you can handle them just like local errors.
+- **Integration with ReactPHP**: The event loop provides truly non-blocking IO and timing, making asynchronous code first-class in PHP.
 
-### Perfect for Open Source and PHP Developers
-Matrix is designed with the open-source community in mind. Its intuitive API, combined with the powerful fiber-based asynchronous task management, makes it a perfect fit for developers looking to contribute to the PHP ecosystem. Whether you're working on personal projects or contributing to larger open-source efforts, Matrix provides a solid foundation for handling concurrency and task management in your applications.
+Matrix doesn’t just run asynchronous tasks—it provides a foundation for writing more responsive, efficient, and maintainable code. By adopting a well-known promise pattern and integrating with familiar tools like ReactPHP, Matrix makes advanced concurrency accessible to all PHP developers.
+
+### Perfect for Modern PHP Development
+
+Whether you’re building real-time APIs, command-line tools, or complex data-processing pipelines, Matrix can help you scale your application’s performance. By seamlessly adding parallelism, you reduce latency and improve throughput, all while writing code that’s intuitive and maintainable.
 
 ### Get Involved and Help Matrix Grow
-Matrix is open for contributions, and we encourage PHP developers to join in and help shape the future of async PHP. Star the project on GitHub, submit issues, or contribute directly to the codebase. Whether you're new to async programming or a seasoned PHP developer, Matrix provides an exciting opportunity to push the boundaries of what’s possible in PHP development.
 
-Join us in making Matrix the go-to library for async PHP development!
+Matrix is an open-source project—your contributions, suggestions, and bug reports are welcome! Star the project on GitHub, open issues for enhancements or problems, and submit pull requests to shape its future. With your help, Matrix aims to become the go-to solution for asynchronous, parallel task management in PHP, bridging the gap between traditional synchronous scripts and modern, event-driven architectures.
+
+Join us and discover what’s possible when PHP goes async with Matrix!
